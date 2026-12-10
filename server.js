@@ -1024,11 +1024,15 @@ const server = http.createServer((req, res) => {
   });
 });
 
-const PORT = 3456;
-server.listen(PORT, () => {
-  console.log(`✅  PricePulse server running  → http://localhost:${PORT}`);
-  console.log(`🔍  Catalog search API         → http://localhost:${PORT}/api/search?q=iphone`);
-  console.log(`🏷️  Brands API                 → http://localhost:${PORT}/api/brands`);
-  console.log(`🌐  Live scraping API          → http://localhost:${PORT}/api/live-search?q=samsung`);
-  console.log(`📈  Price history API          → http://localhost:${PORT}/api/price-history?q=samsung`);
-});
+const PORT = process.env.PORT || 3456;
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`✅  PricePulse server running  → http://localhost:${PORT}`);
+    console.log(`🔍  Catalog search API         → http://localhost:${PORT}/api/search?q=iphone`);
+    console.log(`🏷️  Brands API                 → http://localhost:${PORT}/api/brands`);
+    console.log(`🌐  Live scraping API          → http://localhost:${PORT}/api/live-search?q=samsung`);
+    console.log(`📈  Price history API          → http://localhost:${PORT}/api/price-history?q=samsung`);
+  });
+}
+
+module.exports = (req, res) => server.emit('request', req, res);
