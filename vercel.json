@@ -1,4 +1,6 @@
 {
+  "buildCommand": "mkdir -p public && cp -r index.html pitch.html css js images public/",
+  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/api/(.*)",
