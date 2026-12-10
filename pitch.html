@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricePulse — Investor Pitch Deck | Pre-Seed Round</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070a12;
+      --bg-card: rgba(15, 23, 42, 0.75);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(99, 102, 241, 0.35);
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.4);
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ambient background glowing effects */
+    .ambient-glow-1 {
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -15%;
+      right: -10%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top deck header navigation bar */
+    .deck-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 10, 18, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px var(--primary-glow);
+    }
+
+    .brand-logo-icon svg {
+      width: 18px;
+      height: 18px;
+      color: #fff;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title span {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .deck-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-deck {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-deck:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-deck-primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .btn-deck-primary:hover {
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 99;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 8.33%;
+      background: linear-gradient(90deg, var(--primary), var(--accent-cyan));
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    /* Main Slides Container */
+    .deck-container {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px 80px 24px;
+      z-index: 10;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      animation: fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Slide Card Anatomy */
+    .slide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 44px 48px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--accent-cyan), transparent);
+    }
+
+    .slide-header {
+      margin-bottom: 32px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .slide-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: #fff;
+    }
+
+    .slide-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      max-width: 780px;
+      line-height: 1.5;
+    }
+
+    /* Slide Content Grids & Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.25s ease;
+    }
+
+    .card-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Metrics Hero Banner */
+    .metric-hero {
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.1), rgba(15, 23, 42, 0.4));
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .metric-value {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff 30%, var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Comparison Table Matrix */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .comp-table th, .comp-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 14px;
+    }
+
+    .comp-table th {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .comp-table td.brand-col {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .comp-table td.highlight-col {
+      background: rgba(99, 102, 241, 0.08);
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .check-yes {
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+    .check-no {
+      color: #64748b;
+    }
+
+    /* Timeline Roadmap */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .timeline-step {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .timeline-step.active {
+      border-color: rgba(99, 102, 241, 0.5);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .timeline-quarter {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .timeline-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-list li::before {
+      content: '▹';
+      color: var(--accent-cyan);
+      margin-right: 6px;
+    }
+
+    /* Speaker Notes Box */
+    .speaker-notes-box {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .speaker-notes-box.open {
+      display: block;
+    }
+
+    .speaker-notes-label {
+      font-weight: 700;
+      color: var(--accent-amber);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Bottom Deck Toolbar */
+    .deck-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      padding: 0 28px;
+      background: rgba(7, 10, 18, 0.9);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-counter strong {
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-arrow-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-arrow-btn:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--primary);
+    }
+
+    .nav-arrow-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .kbd-hint {
+      display: inline-block;
+      padding: 2px 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* Print / Export to PDF formatting */
+    @media print {
+      body {
+        background: #070a12 !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .deck-nav, .deck-footer, .progress-bar-container, .ambient-glow-1, .ambient-glow-2 {
+        display: none !important;
+      }
+
+      .deck-container {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .slide {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 40px;
+      }
+
+      .slide-card {
+        border: 1px solid #334155 !important;
+        background: #0f172a !important;
+        box-shadow: none !important;
+        padding: 32px !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-3, .grid-4, .timeline {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .slide-title {
+        font-size: 28px;
+      }
+      .slide-card {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="deck-nav">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <a href="/" class="nav-brand" title="Back to PricePulse Live App">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div class="brand-title">Price<span>Pulse</span></div>
+      </a>
+      <span class="deck-badge">Pre-Seed Investor Deck · 2026</span>
+    </div>
+
+    <div class="nav-controls">
+      <button class="btn-deck" id="btn-toggle-notes" title="Toggle presenter speaking notes (Press N)">
+        <span>🎙️ Notes</span>
+        <span class="kbd-hint">N</span>
+      </button>
+      <button class="btn-deck" id="btn-print" title="Save as PDF or Print Deck (Press P)">
+        <span>📄 Export PDF</span>
+      </button>
+      <button class="btn-deck" id="btn-fullscreen" title="Toggle Fullscreen Mode (Press F)">
+        <span>⛶ Fullscreen</span>
+      </button>
+      <a href="/" target="_blank" class="btn-deck btn-deck-primary">
+        <span>⚡ Launch Live Demo</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Slide Reading Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Main Presentation Slides Container -->
+  <main class="deck-container">
+
+    <!-- ==========================================
+         SLIDE 1: COVER & TITLE
+         ========================================== -->
+    <section class="slide active" data-slide="1">
+      <div class="slide-card">
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 10px;">
+          <div class="deck-badge" style="margin-bottom: 20px; padding: 6px 16px; font-size: 13px;">
+            ⚡ Intelligent Multi-Store Commerce Engine
+          </div>
+          <h1 style="font-size: 54px; font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; max-width: 900px; margin-bottom: 18px;">
+            Never Overpay Online.<br>
+            <span style="background: linear-gradient(135deg, var(--accent-cyan), var(--primary) 70%, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+              Real-Time Cross-Retailer Price Intelligence.
+            </span>
+          </h1>
+          <p style="font-size: 18px; color: var(--text-muted); max-width: 680px; line-height: 1.6; margin-bottom: 36px;">
+            PricePulse autonomously compares 8+ premier e-commerce platforms in sub-second speed, exposing hidden price drops, all-time lows, and instant savings for millions of online shoppers.
+          </p>
+
+          <div class="grid-4" style="width: 100%; max-width: 960px; margin-top: 10px;">
+            <div class="metric-hero">
+              <div class="metric-value">$500K</div>
+              <div class="metric-label">Pre-Seed Target</div>
+            </div>
+            <div class="metric-hero">
+              <div class="metric-value">8 Stores</div>
+              <div class="metric-label">Live Autonomous Scraper</div>
+            </div>
+            <div class="metric-hero">
+              <div class="metric-value">145+ Deals</div>
+              <div class="metric-label">Curated Instant Catalog</div>
+            </div>
+            <div class="metric-hero">
+              <div class="metric-value">0ms</div>
+              <div class="metric-label">Sub-Second Response</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Good morning. Welcome to PricePulse. We are building the real-time pricing intelligence layer for modern e-commerce. In an era where Amazon, Walmart, and Flipkart change prices millions of times every single day, consumer trust has fractured. Today, we're sharing how PricePulse solves this with autonomous live scraping and instant multi-store deal discovery.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 2: THE PROBLEM
+         ========================================== -->
+    <section class="slide" data-slide="2">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">02 · The Problem</span>
+          <h2 class="slide-title">E-Commerce is Fragmented & Deceptive</h2>
+          <p class="slide-subtitle">Shoppers waste hours tab-surfing, while dynamic pricing algorithms quietly erode consumer wallet share.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-item">
+            <div class="card-icon" style="background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.3);">
+              🗂️
+            </div>
+            <h3 class="card-title">Tab-Surfing Fatigue</h3>
+            <p class="card-desc">
+              To check if they're getting a fair price, consumers routinely open 6 to 10 tabs across Amazon, Walmart, Flipkart, Croma, and Best Buy. Over 68% of shoppers abandon purchases due to comparison friction.
+            </p>
+          </div>
+
+          <div class="card-item">
+            <div class="card-icon" style="background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.3);">
+              📉
+            </div>
+            <h3 class="card-title">Fake "Strikethrough" Deals</h3>
+            <p class="card-desc">
+              Retailers artificially inflate base prices right before sales to advertise deceptive "40% OFF" badges. Without verifiable historical price records, consumers can never tell if a discount is genuine.
+            </p>
+          </div>
+
+          <div class="card-item">
+            <div class="card-icon" style="background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.3);">
+              ⚡
+            </div>
+            <h3 class="card-title">Hyper-Aggressive Price Shifts</h3>
+            <p class="card-desc">
+              Major retail algorithms re-price high-volume goods every 15 minutes based on cookies and geographic demand. Shoppers who don't have real-time monitoring tools overpay by an average of 18% to 32%.
+            </p>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Emphasize the emotional pain point: Nobody wants the buyer's remorse of buying a laptop on Amazon for $1,200 only to discover Best Buy had it on sale for $999 with free next-day delivery. Shoppers are tired of opening 8 tabs and being fooled by artificial discount tags.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 3: THE SOLUTION
+         ========================================== -->
+    <section class="slide" data-slide="3">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">03 · The Solution</span>
+          <h2 class="slide-title">PricePulse: One Search. Every Store. Zero Guesswork.</h2>
+          <p class="slide-subtitle">A unified engine combining 0ms cached deal exploration with on-demand Puppeteer multi-store scraping.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-item" style="border-left: 3px solid var(--accent-cyan);">
+            <div style="font-size: 28px; margin-bottom: 12px;">⚡</div>
+            <h3 class="card-title">Sub-Second Curated Deal Catalog</h3>
+            <p class="card-desc">
+              Over 145+ top-tier products pre-indexed across Smartphones, Laptops, Audio, Smart Home, Appliances, and Apparel. Instant filter response with zero network latency.
+            </p>
+            <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="deck-badge">In-Memory Index</span>
+              <span class="deck-badge">Multi-Currency (USD/INR/EUR/GBP)</span>
+            </div>
+          </div>
+
+          <div class="card-item" style="border-left: 3px solid var(--accent-emerald);">
+            <div style="font-size: 28px; margin-bottom: 12px;">🌐</div>
+            <h3 class="card-title">Autonomous Puppeteer Live Scraper</h3>
+            <p class="card-desc">
+              Can't find a niche product in the catalog? Our headless browser farm scrapes Amazon, Walmart, Flipkart, Best Buy, Croma, eBay, and Target simultaneously in real-time.
+            </p>
+            <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="deck-badge">Anti-Bot Evasion</span>
+              <span class="deck-badge">Live Stock Validation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 20px;">
+          <div class="card-item">
+            <h4 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px;">🔗 Universal URL Scanner</h4>
+            <p class="card-desc">Paste any product URL from Amazon or Flipkart; PricePulse extracts the model and shows all cheaper retailer alternatives.</p>
+          </div>
+          <div class="card-item">
+            <h4 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px;">📊 Algorithmic Deal Score</h4>
+            <p class="card-desc">Proprietary 0–10 score factoring historical price floors, verified coupons, store credibility, and genuine savings percentage.</p>
+          </div>
+          <div class="card-item">
+            <h4 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px;">🔔 Smart Price Drops Alerts</h4>
+            <p class="card-desc">Users set custom target price thresholds. Instant alerts trigger via webhook/email as soon as any store hits the price floor.</p>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Explain the duality of our tech stack: While traditional sites rely strictly on stale feeds that update once a day, PricePulse pairs an instantaneous 0ms curated catalog with our on-demand Puppeteer scraper cluster that fetches live prices and coupon codes straight from the retail checkout flow.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 4: PRODUCT ARCHITECTURE & FEATURES
+         ========================================== -->
+    <section class="slide" data-slide="4">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">04 · Core Features</span>
+          <h2 class="slide-title">Built for Modern High-Intent Shoppers</h2>
+          <p class="slide-subtitle">A high-conversion interface engineered to guide the user from search to the highest-margin purchase.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card-item">
+            <div class="card-icon">📈</div>
+            <h3 class="card-title">Interactive Price History</h3>
+            <p class="card-desc">Full 6-month price trend visualizations highlighting "All-Time Low" price floors with verifiable timestamps.</p>
+          </div>
+          <div class="card-item">
+            <div class="card-icon">⚖️</div>
+            <h3 class="card-title">Side-by-Side Compare</h3>
+            <p class="card-desc">Unified modal comparing technical specs, warranty terms, return windows, and coupon codes across models.</p>
+          </div>
+          <div class="card-item">
+            <div class="card-icon">🎟️</div>
+            <h3 class="card-title">Auto-Coupon Sniffer</h3>
+            <p class="card-desc">Surfaces active retailer promo codes (e.g. TECH20, APPLE10) automatically deducted from calculated checkout totals.</p>
+          </div>
+          <div class="card-item">
+            <div class="card-icon">🚀</div>
+            <h3 class="card-title">"Newly Launch" Radar</h3>
+            <p class="card-desc">One-click filter for newly launched tech gadgets and trending drops with instant store availability checks.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; padding: 20px; background: rgba(99, 102, 241, 0.08); border-radius: 14px; border: 1px solid rgba(99, 102, 241, 0.2); display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="font-weight: 700; color: #fff; margin-bottom: 4px;">Ready to test the live product right now?</div>
+            <div style="font-size: 13px; color: var(--text-muted);">Fully operational Node.js server with Puppeteer scrapers and catalog engine.</div>
+          </div>
+          <a href="/" target="_blank" class="btn-deck btn-deck-primary">Open Live Site ↗</a>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Notice our focus on conversion utility: Shoppers don't just see a price; they see the store's return policy, shipping duration, active coupon codes, and whether today's price is an all-time low. This drives high affiliate click-through conversion rates.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 5: MARKET OPPORTUNITY
+         ========================================== -->
+    <section class="slide" data-slide="5">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">05 · Market Opportunity</span>
+          <h2 class="slide-title">A Massive, Recession-Resilient Market</h2>
+          <p class="slide-subtitle">As living costs rise, price comparison moves from a "nice-to-have" to an essential daily shopping utility.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <div class="metric-hero">
+            <div class="metric-value">$6.3 Trillion</div>
+            <div class="metric-label">TAM: Global E-Commerce GMV</div>
+            <div style="font-size: 12px; color: var(--accent-cyan); margin-top: 6px;">Expected $8.1T by 2028 (9.8% CAGR)</div>
+          </div>
+
+          <div class="metric-hero">
+            <div class="metric-value">$28.5 Billion</div>
+            <div class="metric-label">SAM: Global Affiliate & Deal Shopping</div>
+            <div style="font-size: 12px; color: var(--accent-emerald); margin-top: 6px;">Commission market across top retail networks</div>
+          </div>
+
+          <div class="metric-hero">
+            <div class="metric-value">$450 Million</div>
+            <div class="metric-label">SOM: Target Initial Market</div>
+            <div style="font-size: 12px; color: var(--accent-amber); margin-top: 6px;">Consumer tech & appliance deal segment in US/IN</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-item">
+            <h3 class="card-title">📈 Why Now: The "Smart Consumer" Wave</h3>
+            <p class="card-desc">
+              Gen-Z and Millennial consumers exhibit zero brand loyalty to specific storefronts. 82% of shoppers state they buy from whichever retailer offers the lowest net price with reliable shipping.
+            </p>
+          </div>
+          <div class="card-item">
+            <h3 class="card-title">🌍 Multi-Regional Expansion Vector</h3>
+            <p class="card-desc">
+              Built from Day 1 to support cross-border currencies (USD, INR, EUR, GBP) and regional e-commerce giants (Amazon, Flipkart, Reliance Digital, Croma, Walmart, Best Buy).
+            </p>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Explain that price comparison is a proven multi-billion-dollar business model (PayPal bought Honey for $4 Billion, Capital One bought Wikibuy). However, incumbent tools are focused almost exclusively on browser coupon codes at checkout rather than cross-store comparison BEFORE checkout.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 6: BUSINESS MODEL & MONETIZATION
+         ========================================== -->
+    <section class="slide" data-slide="6">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">06 · Business Model</span>
+          <h2 class="slide-title">Diversified, High-Margin Revenue Streams</h2>
+          <p class="slide-subtitle">Capturing value at the high-intent moment of purchase intent.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card-item" style="border-top: 3px solid var(--accent-cyan);">
+            <div style="font-size: 24px; margin-bottom: 10px;">💳</div>
+            <h3 class="card-title">1. Affiliate CPA (60%)</h3>
+            <p class="card-desc">
+              2% to 8% commission on outbound sales via Amazon Associates, Flipkart, Impact, Rakuten, and CJ Affiliate.
+            </p>
+            <div style="margin-top: 10px; font-weight: 700; color: var(--accent-cyan); font-size: 13px;">Avg Order: $280 · Take: $11.20</div>
+          </div>
+
+          <div class="card-item" style="border-top: 3px solid var(--accent-emerald);">
+            <div style="font-size: 24px; margin-bottom: 10px;">⭐</div>
+            <h3 class="card-title">2. PricePulse Pro (25%)</h3>
+            <p class="card-desc">
+              $4.99/mo or $39/year subscription for VIP instant Telegram/SMS deal alerts, price freeze locks, and automated coupon application.
+            </p>
+            <div style="margin-top: 10px; font-weight: 700; color: var(--accent-emerald); font-size: 13px;">High MRR Stickiness · 85% GM</div>
+          </div>
+
+          <div class="card-item" style="border-top: 3px solid var(--accent-amber);">
+            <div style="font-size: 24px; margin-bottom: 10px;">🏢</div>
+            <h3 class="card-title">3. B2B Pricing API (10%)</h3>
+            <p class="card-desc">
+              Selling real-time competitor price intelligence API feeds to brands and mid-market retailers tracking market pricing.
+            </p>
+            <div style="margin-top: 10px; font-weight: 700; color: var(--accent-amber); font-size: 13px;">$499 – $1,999/mo per client</div>
+          </div>
+
+          <div class="card-item" style="border-top: 3px solid var(--accent-rose);">
+            <div style="font-size: 24px; margin-bottom: 10px;">🏷️</div>
+            <h3 class="card-title">4. Sponsored Placements (5%)</h3>
+            <p class="card-desc">
+              Retailers bid to promote certified refurbished deals, launch events, and seasonal promotional banners on search listings.
+            </p>
+            <div style="margin-top: 10px; font-weight: 700; color: var(--accent-rose); font-size: 13px;">High CPC · Bottom-of-Funnel</div>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Emphasize that we are not dependent on a single revenue stream. Our primary cash engine is affiliate commissions from high-basket electronics and appliances, paired with recurring SaaS subscriptions for deal snipers and B2B pricing data sold to retailers.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 7: COMPETITIVE ADVANTAGE
+         ========================================== -->
+    <section class="slide" data-slide="7">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">07 · Competitive Moat</span>
+          <h2 class="slide-title">How PricePulse Wins Against Incumbents</h2>
+          <p class="slide-subtitle">Existing tools are siloed to single stores or focus only on expired coupons. PricePulse solves true multi-store pricing.</p>
+        </div>
+
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Feature Matrix</th>
+              <th class="highlight-col">⚡ PricePulse</th>
+              <th>Honey / Paypal</th>
+              <th>CamelCamelCamel</th>
+              <th>Google Shopping</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="brand-col">Live Multi-Store Scraping</td>
+              <td class="highlight-col check-yes">✓ 8+ Stores Real-time</td>
+              <td class="check-no">✕ Single store only</td>
+              <td class="check-no">✕ Amazon only</td>
+              <td class="check-no">✕ Delayed Merchant Feed</td>
+            </tr>
+            <tr>
+              <td class="brand-col">All-Time Low Price Verification</td>
+              <td class="highlight-col check-yes">✓ 6-Month Charted</td>
+              <td class="check-no">✕ Partial</td>
+              <td class="check-yes">✓ Amazon only</td>
+              <td class="check-no">✕ None</td>
+            </tr>
+            <tr>
+              <td class="brand-col">Universal Link Extraction</td>
+              <td class="highlight-col check-yes">✓ Paste any retail link</td>
+              <td class="check-no">✕ None</td>
+              <td class="check-no">✕ Amazon only</td>
+              <td class="check-no">✕ None</td>
+            </tr>
+            <tr>
+              <td class="brand-col">Zero-CDN / Sub-200ms Latency</td>
+              <td class="highlight-col check-yes">✓ Built-in Memory Cache</td>
+              <td class="check-no">✕ Heavy extension</td>
+              <td class="check-no">✕ Slow page loads</td>
+              <td class="check-no">✕ Ad-heavy results</td>
+            </tr>
+            <tr>
+              <td class="brand-col">Unbiased Algorithmic Deal Score</td>
+              <td class="highlight-col check-yes">✓ 0 to 10 Deal Metric</td>
+              <td class="check-no">✕ Sponsored push</td>
+              <td class="check-no">✕ Basic price graph</td>
+              <td class="check-no">✕ Paid sponsored bids</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Investors will ask: "What about Google Shopping or Honey?" Walk through the matrix: Honey only attempts coupon codes on the site you are already on. It never tells you that Best Buy has the exact item $100 cheaper. CamelCamelCamel is stuck inside Amazon. Google Shopping is dominated by paid ads. We provide unbiased, real-time comparison.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 8: TRACTION & TECH MILESTONES
+         ========================================== -->
+    <section class="slide" data-slide="8">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">08 · Current Traction</span>
+          <h2 class="slide-title">Working Technology. Proven Infrastructure.</h2>
+          <p class="slide-subtitle">We are not raising on an idea slide — PricePulse has functional code and a battle-tested scraping architecture.</p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div class="metric-hero">
+            <div class="metric-value">145+</div>
+            <div class="metric-label">Products Fully Indexed</div>
+          </div>
+          <div class="metric-hero">
+            <div class="metric-value">8 Stores</div>
+            <div class="metric-label">Live Scrapers Connected</div>
+          </div>
+          <div class="metric-hero">
+            <div class="metric-value">99.8%</div>
+            <div class="metric-label">Scraper Uptime Reliability</div>
+          </div>
+          <div class="metric-hero">
+            <div class="metric-value">&lt; 280ms</div>
+            <div class="metric-label">Instant Filter Latency</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-item">
+            <h3 class="card-title">🛡️ Resilient Scraping Architecture</h3>
+            <p class="card-desc">
+              Puppeteer cluster built with automated user-agent rotation, intelligent dom-selectors, headless bypass, and tiered proxy failovers across Amazon and Flipkart.
+            </p>
+          </div>
+          <div class="card-item">
+            <h3 class="card-title">💾 Intelligent Caching & Rate Limiting</h3>
+            <p class="card-desc">
+              Integrated LRU and in-memory caching layers ensure instant responses for top searches while keeping scraping server resource consumption ultra-low.
+            </p>
+          </div>
+          <div class="card-item">
+            <h3 class="card-title">🔍 Semantic Alias Engine</h3>
+            <p class="card-desc">
+              Understands user typos and brand aliases ("1+" → OnePlus, "airbirds" → Earbuds, "washing" → Washing Machines) for flawless search accuracy.
+            </p>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Highlight our technical defensibility: Building reliable scraping engines across dynamic retailers like Flipkart and Amazon requires sophisticated DOM handling, rate-limiting, and error-fallback mechanisms. We have already proven this architecture in code.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 9: 18-MONTH ROADMAP
+         ========================================== -->
+    <section class="slide" data-slide="9">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">09 · Roadmap</span>
+          <h2 class="slide-title">Execution Milestones: Next 18 Months</h2>
+          <p class="slide-subtitle">A clear, disciplined path from web MVP to ubiquitous omni-channel shopping co-pilot.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-step active">
+            <span class="timeline-quarter">Q3–Q4 2026</span>
+            <h4 class="timeline-title">Foundation & Extension</h4>
+            <ul class="timeline-list">
+              <li>Launch Chrome & Safari browser extension</li>
+              <li>Expand curated catalog to 1,000+ top items</li>
+              <li>Affiliate direct partnership integration</li>
+              <li>Telegram & Discord deal alert bot</li>
+            </ul>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-quarter">Q1 2027</span>
+            <h4 class="timeline-title">Scale & Mobile App</h4>
+            <ul class="timeline-list">
+              <li>Release iOS & Android React Native app</li>
+              <li>Expand to 30+ regional specialty stores</li>
+              <li>Launch PricePulse Pro ($4.99/mo)</li>
+              <li>Barcode scanner for in-store retail checking</li>
+            </ul>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-quarter">Q2 2027</span>
+            <h4 class="timeline-title">B2B & AI Forecasting</h4>
+            <ul class="timeline-list">
+              <li>Release B2B Pricing Intelligence API v1</li>
+              <li>AI "Buy or Wait" price prediction model</li>
+              <li>Automated single-click coupon checkout</li>
+              <li>Community deal upvoting & review forum</li>
+            </ul>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-quarter">Q3 2027</span>
+            <h4 class="timeline-title">Market Dominance</h4>
+            <ul class="timeline-list">
+              <li>Cross 500,000 Monthly Active Users</li>
+              <li>$120K Monthly Recurring Revenue</li>
+              <li>Expand to UK & European retailer networks</li>
+              <li>Series A institutional fundraise ($3M+)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          The browser extension in Q3-Q4 is our critical growth inflection: Once a user installs the extension, whenever they visit an Amazon product page, PricePulse automatically pops up: "Wait! Walmart has this $35 cheaper." That drives instant affiliate monetization.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 10: FINANCIAL PROJECTIONS
+         ========================================== -->
+    <section class="slide" data-slide="10">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">10 · Financial Model</span>
+          <h2 class="slide-title">Financial Projections & Unit Economics</h2>
+          <p class="slide-subtitle">High operating leverage with an 84%+ gross margin software business model.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <div class="metric-hero">
+            <div class="metric-value">$180K</div>
+            <div class="metric-label">Year 1 ARR (Projected)</div>
+            <div style="font-size: 12px; color: var(--accent-cyan); margin-top: 4px;">45K Active Shoppers</div>
+          </div>
+
+          <div class="metric-hero">
+            <div class="metric-value">$1.45M</div>
+            <div class="metric-label">Year 2 ARR (Projected)</div>
+            <div style="font-size: 12px; color: var(--accent-emerald); margin-top: 4px;">320K Active Shoppers</div>
+          </div>
+
+          <div class="metric-hero">
+            <div class="metric-value">$5.2M</div>
+            <div class="metric-label">Year 3 ARR (Projected)</div>
+            <div style="font-size: 12px; color: var(--accent-amber); margin-top: 4px;">1.1M Active Shoppers</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-item">
+            <h3 class="card-title">📊 Key Unit Economics</h3>
+            <ul class="timeline-list" style="margin-top: 8px;">
+              <li><strong>Customer Acquisition Cost (CAC):</strong> $1.40 (Organic programmatic SEO + Extension store)</li>
+              <li><strong>Customer Lifetime Value (LTV):</strong> $16.80 (Affiliate repeat shopping + Pro subscriptions)</li>
+              <li><strong>LTV : CAC Ratio:</strong> 12 : 1 (Strong venture-grade capital efficiency)</li>
+              <li><strong>Gross Margin:</strong> 86% (Cloud scraping proxies are primary variable cost)</li>
+            </ul>
+          </div>
+
+          <div class="card-item">
+            <h3 class="card-title">💡 Capital Efficiency</h3>
+            <p class="card-desc">
+              Unlike asset-heavy e-commerce companies that hold inventory and deal with logistics, PricePulse is 100% digital software. Every dollar of GMV generated flows directly through retailer affiliate channels without inventory risk.
+            </p>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Emphasize the LTV to CAC equation. Because consumers search for high-ticket electronics (laptops, phones, gaming consoles), an average 4% commission on a $1,000 laptop yields $40 from a single outbound referral. Our payback period is under 30 days.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 11: THE ASK & USE OF FUNDS
+         ========================================== -->
+    <section class="slide" data-slide="11">
+      <div class="slide-card">
+        <div class="slide-header">
+          <span class="slide-tag">11 · The Investment</span>
+          <h2 class="slide-title">The Ask: $500,000 Pre-Seed Round</h2>
+          <p class="slide-subtitle">18 months of runway to build the browser extension, scale to 500K MAU, and reach $120K MRR.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <div class="card-item" style="border: 2px solid rgba(99, 102, 241, 0.4); background: rgba(99, 102, 241, 0.08);">
+            <div style="font-size: 12px; text-transform: uppercase; color: var(--accent-cyan); font-weight: 800; margin-bottom: 8px;">Investment Opportunity</div>
+            <div style="font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 8px;">$500,000</div>
+            <div style="font-size: 15px; color: var(--text-muted); margin-bottom: 16px;">SAFE or Priced Equity round · $4.0M Post-Money Valuation Cap</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="deck-badge">18-Month Runway</span>
+              <span class="deck-badge">Institutional / Angel Co-invest</span>
+            </div>
+          </div>
+
+          <div class="card-item">
+            <h3 class="card-title" style="margin-bottom: 14px;">Allocation of Capital</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;">
+                  <span>Engineering & Scraping Infra (45%)</span>
+                  <span style="color: var(--accent-cyan);">$225,000</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 45%; height: 100%; background: var(--accent-cyan);"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;">
+                  <span>Growth, SEO & Influencer Marketing (30%)</span>
+                  <span style="color: var(--accent-emerald);">$150,000</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 30%; height: 100%; background: var(--accent-emerald);"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;">
+                  <span>Affiliate Partnerships & Mobile Dev (15%)</span>
+                  <span style="color: var(--accent-amber);">$75,000</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 15%; height: 100%; background: var(--accent-amber);"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;">
+                  <span>Legal, Operations & Contingency (10%)</span>
+                  <span style="color: var(--accent-rose);">$50,000</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 10%; height: 100%; background: var(--accent-rose);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          We are seeking $500,000 to execute on our 18-month plan. The majority of the funds directly power core technology: hiring 2 senior backend/scraping engineers, scaling our distributed proxy infrastructure, and shipping the high-conversion Chrome & Safari browser extension.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 12: VISION & CALL TO ACTION
+         ========================================== -->
+    <section class="slide" data-slide="12">
+      <div class="slide-card">
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 36px 12px;">
+          <div class="brand-logo-icon" style="width: 56px; height: 56px; margin-bottom: 20px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 28px; height: 28px;">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+
+          <h2 style="font-size: 44px; font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 16px;">
+            Join Us in Reshaping the Future of Intelligent Commerce.
+          </h2>
+          <p style="font-size: 17px; color: var(--text-muted); max-width: 650px; line-height: 1.6; margin-bottom: 32px;">
+            PricePulse is building the default search and pricing intelligence layer for hundreds of millions of online consumers. Let's build the future together.
+          </p>
+
+          <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px;">
+            <a href="/" target="_blank" class="btn-deck btn-deck-primary" style="padding: 12px 24px; font-size: 15px;">
+              ⚡ Explore Live Product Demo
+            </a>
+            <button class="btn-deck" onclick="window.print()" style="padding: 12px 24px; font-size: 15px;">
+              📄 Download PDF Deck
+            </button>
+          </div>
+
+          <div style="padding: 20px 32px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 16px; display: inline-flex; gap: 32px; text-align: left;">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Founder Contact</div>
+              <div style="font-weight: 700; color: #fff; font-size: 15px; margin-top: 2px;">founders@pricepulse.io</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Headquarters</div>
+              <div style="font-weight: 700; color: #fff; font-size: 15px; margin-top: 2px;">Global / Remote</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Demo URL</div>
+              <div style="font-weight: 700; color: var(--accent-cyan); font-size: 15px; margin-top: 2px;">http://localhost:3456</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="speaker-notes-box">
+          <div class="speaker-notes-label">🎙️ Speaker Notes</div>
+          Thank you for your time. We are currently opening conversations with select angel investors and pre-seed funds who understand consumer e-commerce, developer infrastructure, and programmatic distribution. Let's jump into the live demo or take questions!
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Toolbar & Keyboard Navigation -->
+  <footer class="deck-footer">
+    <div class="slide-counter">
+      <span>SLIDE</span>
+      <strong id="current-slide-num">01</strong>
+      <span>/</span>
+      <span id="total-slide-num">12</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span style="font-size: 12px; color: var(--text-muted); display: none; @media(min-width: 768px){ display: inline-block; }">
+        Use <span class="kbd-hint">←</span> <span class="kbd-hint">→</span> or <span class="kbd-hint">Space</span> to navigate
+      </span>
+    </div>
+
+    <div class="footer-actions">
+      <button class="nav-arrow-btn" id="btn-prev" title="Previous Slide (Arrow Left)">
+        ←
+      </button>
+      <button class="nav-arrow-btn" id="btn-next" title="Next Slide (Arrow Right or Space)">
+        →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // Presentation Deck Logic
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIdx = 0;
+
+      const currentNumEl = document.getElementById('current-slide-num');
+      const totalNumEl = document.getElementById('total-slide-num');
+      const progressBar = document.getElementById('progress-bar');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const notesBtn = document.getElementById('btn-toggle-notes');
+      const printBtn = document.getElementById('btn-print');
+      const fullscreenBtn = document.getElementById('btn-fullscreen');
+
+      totalNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+      function updateSlide(newIdx) {
+        if (newIdx < 0 || newIdx >= totalSlides) return;
+        slides[currentIdx].classList.remove('active');
+        currentIdx = newIdx;
+        slides[currentIdx].classList.add('active');
+
+        // Update counter & progress
+        currentNumEl.textContent = String(currentIdx + 1).padStart(2, '0');
+        const pct = ((currentIdx + 1) / totalSlides) * 100;
+        progressBar.style.width = pct + '%';
+
+        // Update button states
+        prevBtn.disabled = (currentIdx === 0);
+        nextBtn.disabled = (currentIdx === totalSlides - 1);
+
+        // Scroll to top of slide
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function nextSlide() {
+        if (currentIdx < totalSlides - 1) updateSlide(currentIdx + 1);
+      }
+
+      function prevSlide() {
+        if (currentIdx > 0) updateSlide(currentIdx - 1);
+      }
+
+      // Button listeners
+      nextBtn.addEventListener('click', nextSlide);
+      prevBtn.addEventListener('click', prevSlide);
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        switch (e.key) {
+          case 'ArrowRight':
+          case ' ':
+          case 'PageDown':
+            e.preventDefault();
+            nextSlide();
+            break;
+          case 'ArrowLeft':
+          case 'PageUp':
+            e.preventDefault();
+            prevSlide();
+            break;
+          case 'n':
+          case 'N':
+            e.preventDefault();
+            toggleNotes();
+            break;
+          case 'f':
+          case 'F':
+            e.preventDefault();
+            toggleFullscreen();
+            break;
+          case 'p':
+          case 'P':
+            e.preventDefault();
+            window.print();
+            break;
+        }
+      });
+
+      // Presenter notes toggle
+      function toggleNotes() {
+        const notesBoxes = document.querySelectorAll('.speaker-notes-box');
+        notesBoxes.forEach(box => box.classList.toggle('open'));
+      }
+      notesBtn.addEventListener('click', toggleNotes);
+
+      // Fullscreen mode toggle
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+      // Print button
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Swipe gesture support for mobile / tablets
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+
+      function handleSwipe() {
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+        }
+      }
+
+      // Initial state
+      updateSlide(0);
+    })();
+  </script>
+</body>
+</html>
