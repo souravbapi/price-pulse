@@ -14,7 +14,10 @@ const url  = require('url');
 const zlib = require('zlib');
 
 // ─── Live scraping modules ───────────────────────────────────────────────────
-const { scrapeAll }              = require('./scrapers/index');
+let scrapeAll = async () => ({ results: [], error: 'Live scraping unavailable in serverless environment' });
+try {
+  ({ scrapeAll } = require('./scrapers/index'));
+} catch (_) {}
 const cache                      = require('./cache/cache');
 const { recordPrices, getHistory } = require('./history/priceHistory');
 
